@@ -1,0 +1,17 @@
+AddDefaultCharset UTF-8
+
+<Files "*.html">
+    AddType "text/html; charset=UTF-8" .html
+</Files>
+
+<Files "*.php">
+    AddType "text/html; charset=UTF-8" .php
+</Files>
+
+<Files "*.js">
+    AddType "application/javascript; charset=UTF-8" .js
+</Files>
+
+<Files "*.css">
+    AddType "text/css; charset=UTF-8" .css
+</Files>

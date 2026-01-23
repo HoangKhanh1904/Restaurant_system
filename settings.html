@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cài Đặt - Restaurant POS System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            font-family: 'Noto Sans', 'Noto Sans JP', sans-serif;
+        }
+
+        .settings-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .settings-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .settings-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .settings-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .settings-card-title i {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-primary {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-danger {
+            padding: 10px 20px;
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-danger:hover {
+            background: #fdd;
+            border-color: #c22;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #9ca3af;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            margin-bottom: -2px;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #9f9;
+        }
+
+        .alert-error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .alert-warning {
+            background: #ffe;
+            color: #cc3;
+            border: 1px solid #ff9;
+        }
+
+        .alert-info {
+            background: #eef;
+            color: #33c;
+            border: 1px solid #99f;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .table-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .table-item {
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .table-item:hover {
+            border-color: #667eea;
+            background: #f3f4f6;
+        }
+
+        .table-item.available {
+            border-color: #10b981;
+        }
+
+        .table-item.occupied {
+            border-color: #ef4444;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.inactive {
+            background: #fee2e2;
+            color: #7f1d1d;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="settings-container py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-4">
+                        <button onclick="goBack()" class="flex items-center gap-2 px-4 py-2 bg-white rounded-lg font-medium text-gray-600 hover:bg-gray-100 transition">
+                            <i class="fa-solid fa-arrow-left"></i> Quay lại
+                        </button>
+                        <h1 class="text-4xl font-bold text-white">Cài Đặt Hệ Thống</h1>
+                    </div>
+                    <button onclick="logout()" class="px-4 py-2 bg-red-50 text-red-600 rounded-lg font-medium hover:bg-red-100 transition">
+                        <i class="fa-solid fa-sign-out-alt mr-2"></i>Đăng xuất
+                    </button>
+                </div>
+                <p class="text-white text-opacity-80">Quản lý tất cả các cài đặt hệ thống nhà hàng</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Alerts -->
+                <div id="alert-container"></div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('profile')">
+                        <i class="fa-solid fa-user mr-2"></i>Hồ Sơ
+                    </button>
+                    <button class="tab" onclick="switchTab('restaurant')">
+                        <i class="fa-solid fa-utensils mr-2"></i>Nhà Hàng
+                    </button>
+                    <button class="tab" onclick="switchTab('tables')">
+                        <i class="fa-solid fa-chair mr-2"></i>Bàn Ăn
+                    </button>
+                    <button class="tab" onclick="switchTab('staff')">
+                        <i class="fa-solid fa-users mr-2"></i>Nhân Viên
+                    </button>
+                    <button class="tab" onclick="switchTab('security')">
+                        <i class="fa-solid fa-lock mr-2"></i>Bảo Mật
+                    </button>
+                    <button class="tab" onclick="switchTab('system')">
+                        <i class="fa-solid fa-cog mr-2"></i>Hệ Thống
+                    </button>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profile-tab" class="tab-content active">
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-user-circle"></i>
+                            Hồ Sơ Người Dùng
+                        </div>
+                        <div class="flex gap-6 mb-6">
+                            <div class="user-avatar" id="profile-avatar">A</div>
+                            <div class="flex-1">
+                                <button class="btn-secondary">
+                                    <i class="fa-solid fa-camera"></i>Đổi ảnh đại diện
+                                </button>
+                                <p class="text-sm text-gray-600 mt-2">Định dạng: JPG, PNG, max 5MB</p>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Tên đăng nhập</label>
+                                <input type="text" class="form-input" id="username" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Vai trò</label>
+                                <input type="text" class="form-input" id="role" readonly>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Tên đầy đủ</label>
+                                <input type="text" class="form-input" id="fullname" placeholder="Nhập tên đầy đủ">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" id="email" placeholder="Nhập địa chỉ email">
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Số điện thoại</label>
+                                <input type="tel" class="form-input" id="phone" placeholder="Nhập số điện thoại">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Chức vụ</label>
+                                <input type="text" class="form-input" id="position" placeholder="VD: Quản lý nhà hàng">
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 mt-6">
+                            <button class="btn-primary" onclick="saveProfile()">
+                                <i class="fa-solid fa-save"></i>Lưu thay đổi
+                            </button>
+                            <button class="btn-secondary" onclick="resetProfile()">
+                                <i class="fa-solid fa-rotate-left"></i>Hủy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Tab -->
+                <div id="restaurant-tab" class="tab-content">
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-utensils"></i>
+                            Thông Tin Nhà Hàng
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Tên nhà hàng</label>
+                                <input type="text" class="form-input" id="restaurant-name" placeholder="VD: Nhà Hàng Phở Nổi Tiếng">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Điện thoại</label>
+                                <input type="tel" class="form-input" id="restaurant-phone" placeholder="VD: 0123456789">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Địa chỉ</label>
+                            <input type="text" class="form-input" id="restaurant-address" placeholder="VD: 123 Đường ABC, Quận 1">
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Giờ mở cửa</label>
+                                <input type="time" class="form-input" id="opening-time">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Giờ đóng cửa</label>
+                                <input type="time" class="form-input" id="closing-time">
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Thuế (VAT) %</label>
+                                <input type="number" class="form-input" id="vat-rate" placeholder="VD: 10" min="0" max="100" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phí dịch vụ %</label>
+                                <input type="number" class="form-input" id="service-fee" placeholder="VD: 5" min="0" max="100" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Mô tả</label>
+                            <textarea class="form-textarea" id="restaurant-description" placeholder="Nhập mô tả về nhà hàng..."></textarea>
+                        </div>
+
+                        <div class="flex gap-3 mt-6">
+                            <button class="btn-primary" onclick="saveRestaurant()">
+                                <i class="fa-solid fa-save"></i>Lưu thay đổi
+                            </button>
+                            <button class="btn-secondary" onclick="resetRestaurant()">
+                                <i class="fa-solid fa-rotate-left"></i>Hủy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tables Tab -->
+                <div id="tables-tab" class="tab-content">
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-chair"></i>
+                            Quản Lý Bàn Ăn
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="form-label">Số lượng bàn</label>
+                            <div class="flex gap-3">
+                                <input type="number" class="form-input" id="table-count" placeholder="VD: 20" min="1" max="100">
+                                <button class="btn-primary" onclick="createTables()">
+                                    <i class="fa-solid fa-plus"></i>Tạo bàn
+                                </button>
+                            </div>
+                        </div>
+
+                        <h4 class="font-bold text-gray-800 mb-3">Danh sách bàn hiện có</h4>
+                        <div id="table-list" class="table-list">
+                            <p class="col-span-full text-gray-500 text-center py-4">Đang tải...</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-sliders"></i>
+                            Cấu Hình Bàn
+                        </div>
+
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Sức chứa tối đa (khách/bàn)</label>
+                                <input type="number" class="form-input" id="table-capacity" placeholder="VD: 6" min="1" max="20">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tên tiền tố bàn</label>
+                                <input type="text" class="form-input" id="table-prefix" placeholder="VD: Bàn" value="Bàn">
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 mt-6">
+                            <button class="btn-primary" onclick="saveTableConfig()">
+                                <i class="fa-solid fa-save"></i>Lưu cấu hình
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Staff Tab -->
+                <div id="staff-tab" class="tab-content">
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-users"></i>
+                            Quản Lý Nhân Viên
+                        </div>
+
+                        <button class="btn-primary mb-4" onclick="openAddStaffModal()">
+                            <i class="fa-solid fa-user-plus"></i>Thêm nhân viên
+                        </button>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50 border-b-2 border-gray-200">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Tên</th>
+                                        <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Tên đăng nhập</th>
+                                        <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Vai trò</th>
+                                        <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Trạng thái</th>
+                                        <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200" id="staff-list">
+                                    <tr>
+                                        <td colspan="5" class="px-4 py-8 text-center text-gray-500">Đang tải danh sách nhân viên...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Tab -->
+                <div id="security-tab" class="tab-content">
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-lock"></i>
+                            Đổi Mật Khẩu
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Mật khẩu hiện tại</label>
+                            <input type="password" class="form-input" id="current-password" placeholder="Nhập mật khẩu hiện tại">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Mật khẩu mới</label>
+                            <input type="password" class="form-input" id="new-password" placeholder="Nhập mật khẩu mới">
+                            <p class="text-xs text-gray-500 mt-2">Tối thiểu 8 ký tự, bao gồm chữ và số</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Xác nhận mật khẩu mới</label>
+                            <input type="password" class="form-input" id="confirm-password" placeholder="Xác nhận mật khẩu mới">
+                        </div>
+
+                        <div class="flex gap-3 mt-6">
+                            <button class="btn-primary" onclick="changePassword()">
+                                <i class="fa-solid fa-key"></i>Đổi mật khẩu
+                            </button>
+                            <button class="btn-secondary" onclick="resetPassword()">
+                                <i class="fa-solid fa-rotate-left"></i>Hủy
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-shield"></i>
+                            Bảo Mật Tài Khoản
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-800">Đăng xuất tất cả các phiên</p>
+                                    <p class="text-sm text-gray-500">Bạn sẽ bị đăng xuất khỏi tất cả các thiết bị</p>
+                                </div>
+                                <button class="btn-danger">
+                                    <i class="fa-solid fa-sign-out-alt"></i>Đăng xuất
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-800">Xóa tài khoản</p>
+                                    <p class="text-sm text-gray-500">Xóa vĩnh viễn tài khoản của bạn</p>
+                                </div>
+                                <button class="btn-danger">
+                                    <i class="fa-solid fa-trash"></i>Xóa
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Tab -->
+                <div id="system-tab" class="tab-content">
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-info-circle"></i>
+                            Thông Tin Hệ Thống
+                        </div>
+
+                        <div class="grid-2">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Phiên bản ứng dụng</p>
+                                <p class="text-2xl font-bold text-gray-800 mt-1">1.0.0</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Trạng thái hệ thống</p>
+                                <p class="text-2xl font-bold text-green-600 mt-1 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle text-lg"></i>Hoạt động
+                                </p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Cập nhật lần cuối</p>
+                                <p class="text-lg font-bold text-gray-800 mt-1">22/01/2026 10:30</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Loại cơ sở dữ liệu</p>
+                                <p class="text-lg font-bold text-gray-800 mt-1">MySQL</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-database"></i>
+                            Dữ Liệu & Sao Lưu
+                        </div>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-800">Sao lưu tự động</p>
+                                    <p class="text-sm text-gray-500">Sao lưu hàng ngày lúc 00:00</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-800">Tạo sao lưu ngay</p>
+                                    <p class="text-sm text-gray-500">Lần cuối: 22/01/2026 03:45</p>
+                                </div>
+                                <button class="btn-secondary">
+                                    <i class="fa-solid fa-download"></i>Sao lưu
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-800">Dung lượng sao lưu</p>
+                                    <p class="text-sm text-gray-500">2.4 GB / 5.0 GB</p>
+                                </div>
+                                <div class="w-32 h-2 bg-gray-300 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500" style="width: 48%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button class="btn-secondary">
+                                <i class="fa-solid fa-download"></i>Tải xuống sao lưu
+                            </button>
+                            <button class="btn-secondary">
+                                <i class="fa-solid fa-upload"></i>Khôi phục
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-card-title">
+                            <i class="fa-solid fa-tools"></i>
+                            Công Cụ Bảo Trì
+                        </div>
+
+                        <div class="space-y-3">
+                            <button class="w-full p-4 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition text-left flex items-center justify-between">
+                                <span><i class="fa-solid fa-broom mr-3"></i>Xóa bộ nhớ đệm</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button class="w-full p-4 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition text-left flex items-center justify-between">
+                                <span><i class="fa-solid fa-file-export mr-3"></i>Xuất báo cáo lỗi</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button class="w-full p-4 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition text-left flex items-center justify-between">
+                                <span><i class="fa-solid fa-refresh mr-3"></i>Kiểm tra cập nhật</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button class="w-full p-4 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition text-left flex items-center justify-between">
+                                <span><i class="fa-solid fa-redo mr-3"></i>Đặt lại cài đặt mặc định</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication
+        function checkAuth() {
+            if (!localStorage.getItem('token')) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Load user info
+        function loadUserInfo() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            document.getElementById('profile-avatar').textContent = (user.fullname || user.username || 'U').charAt(0).toUpperCase();
+            document.getElementById('username').value = user.username || '';
+            document.getElementById('role').value = user.role || 'Nhân viên';
+            document.getElementById('fullname').value = user.fullname || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('position').value = user.position || '';
+        }
+
+        // Switch tabs
+        function switchTab(tab) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+
+            // Show selected tab
+            const tabEl = document.getElementById(tab + '-tab');
+            if (tabEl) {
+                tabEl.classList.add('active');
+            }
+
+            // Mark button as active
+            event.target.closest('.tab').classList.add('active');
+        }
+
+        // Save profile
+        function saveProfile() {
+            const user = {
+                username: document.getElementById('username').value,
+                fullname: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                position: document.getElementById('position').value,
+                role: document.getElementById('role').value
+            };
+
+            localStorage.setItem('user', JSON.stringify(user));
+            showAlert('Hồ sơ đã được cập nhật thành công!', 'success');
+        }
+
+        // Reset profile
+        function resetProfile() {
+            loadUserInfo();
+            showAlert('Đã hủy các thay đổi', 'info');
+        }
+
+        // Save restaurant info
+        function saveRestaurant() {
+            const restaurant = {
+                name: document.getElementById('restaurant-name').value,
+                phone: document.getElementById('restaurant-phone').value,
+                address: document.getElementById('restaurant-address').value,
+                openingTime: document.getElementById('opening-time').value,
+                closingTime: document.getElementById('closing-time').value,
+                vatRate: document.getElementById('vat-rate').value,
+                serviceFee: document.getElementById('service-fee').value,
+                description: document.getElementById('restaurant-description').value
+            };
+
+            localStorage.setItem('restaurant', JSON.stringify(restaurant));
+            showAlert('Thông tin nhà hàng đã được cập nhật!', 'success');
+        }
+
+        // Reset restaurant
+        function resetRestaurant() {
+            const restaurant = JSON.parse(localStorage.getItem('restaurant') || '{}');
+            document.getElementById('restaurant-name').value = restaurant.name || '';
+            document.getElementById('restaurant-phone').value = restaurant.phone || '';
+            document.getElementById('restaurant-address').value = restaurant.address || '';
+            document.getElementById('opening-time').value = restaurant.openingTime || '06:00';
+            document.getElementById('closing-time').value = restaurant.closingTime || '23:00';
+            document.getElementById('vat-rate').value = restaurant.vatRate || '10';
+            document.getElementById('service-fee').value = restaurant.serviceFee || '5';
+            document.getElementById('restaurant-description').value = restaurant.description || '';
+            showAlert('Đã hủy các thay đổi', 'info');
+        }
+
+        // Create tables
+        function createTables() {
+            const count = parseInt(document.getElementById('table-count').value);
+            if (isNaN(count) || count < 1) {
+                showAlert('Vui lòng nhập số lượng bàn hợp lệ', 'error');
+                return;
+            }
+
+            const tables = [];
+            for (let i = 1; i <= count; i++) {
+                tables.push({
+                    id: i,
+                    name: `Bàn ${i}`,
+                    status: 'available',
+                    capacity: parseInt(document.getElementById('table-capacity').value) || 6
+                });
+            }
+
+            localStorage.setItem('tables', JSON.stringify(tables));
+            loadTables();
+            showAlert(`Đã tạo ${count} bàn ăn thành công!`, 'success');
+        }
+
+        // Load tables
+        function loadTables() {
+            const tables = JSON.parse(localStorage.getItem('tables') || '[]');
+            const tableList = document.getElementById('table-list');
+
+            if (tables.length === 0) {
+                tableList.innerHTML = '<p class="col-span-full text-gray-500 text-center py-4">Chưa có bàn nào, vui lòng tạo bàn mới</p>';
+                return;
+            }
+
+            tableList.innerHTML = tables.map(table => `
+                <div class="table-item ${table.status}">
+                    <p class="font-bold text-lg">${table.name}</p>
+                    <p class="text-xs text-gray-500 mt-1">${table.status === 'available' ? 'Trống' : 'Đang dùng'}</p>
+                    <p class="text-xs text-gray-500">Tối đa: ${table.capacity}</p>
+                </div>
+            `).join('');
+        }
+
+        // Save table config
+        function saveTableConfig() {
+            const config = {
+                capacity: document.getElementById('table-capacity').value,
+                prefix: document.getElementById('table-prefix').value
+            };
+            localStorage.setItem('tableConfig', JSON.stringify(config));
+            showAlert('Cấu hình bàn đã được lưu!', 'success');
+        }
+
+        // Open add staff modal
+        function openAddStaffModal() {
+            showAlert('Chức năng thêm nhân viên sẽ sớm được cập nhật', 'info');
+        }
+
+        // Change password
+        function changePassword() {
+            const current = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirm = document.getElementById('confirm-password').value;
+
+            if (!current || !newPass || !confirm) {
+                showAlert('Vui lòng điền đầy đủ tất cả các trường', 'error');
+                return;
+            }
+
+            if (newPass !== confirm) {
+                showAlert('Mật khẩu xác nhận không khớp', 'error');
+                return;
+            }
+
+            if (newPass.length < 8) {
+                showAlert('Mật khẩu mới phải có tối thiểu 8 ký tự', 'error');
+                return;
+            }
+
+            showAlert('Mật khẩu đã được thay đổi thành công!', 'success');
+            resetPassword();
+        }
+
+        // Reset password fields
+        function resetPassword() {
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+        }
+
+        // Show alert
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} col-span-full`;
+            alert.innerHTML = `
+                <i class="fa-solid fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'triangle-exclamation' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+
+            alertContainer.appendChild(alert);
+            setTimeout(() => alert.remove(), 4000);
+        }
+
+        // Go back
+        function goBack() {
+            window.location.href = 'dashboard.html';
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        // Initialize
+        if (checkAuth()) {
+            loadUserInfo();
+            loadTables();
+
+            // Load restaurant info
+            const restaurant = JSON.parse(localStorage.getItem('restaurant') || '{}');
+            document.getElementById('restaurant-name').value = restaurant.name || '';
+            document.getElementById('restaurant-phone').value = restaurant.phone || '';
+            document.getElementById('restaurant-address').value = restaurant.address || '';
+            document.getElementById('opening-time').value = restaurant.openingTime || '06:00';
+            document.getElementById('closing-time').value = restaurant.closingTime || '23:00';
+            document.getElementById('vat-rate').value = restaurant.vatRate || '10';
+            document.getElementById('service-fee').value = restaurant.serviceFee || '5';
+            document.getElementById('restaurant-description').value = restaurant.description || '';
+
+            // Load table config
+            const tableConfig = JSON.parse(localStorage.getItem('tableConfig') || '{}');
+            document.getElementById('table-capacity').value = tableConfig.capacity || '6';
+            document.getElementById('table-prefix').value = tableConfig.prefix || 'Bàn';
+        }
+    </script>
+</body>
+</html>

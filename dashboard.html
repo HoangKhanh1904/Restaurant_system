@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Restaurant POS System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(66, 153, 225, 0.1);
+            color: #2563eb;
+        }
+
+        .nav-link.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .page-section.active {
+            animation: fadeIn 0.3s ease-in;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 h-screen flex flex-col overflow-hidden">
+
+    <header class="bg-white border-b border-gray-200 h-16 flex-none z-20">
+        <div class="h-full px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-blue-200">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-800 leading-tight">POS System</h1>
+                    <p class="text-xs text-gray-500 font-medium" id="page-title">Quản lý đặt món</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div id="user-info" class="flex items-center gap-3 pl-4 border-l border-gray-200">
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-gray-800" id="user-name">Admin</p>
+                        <p class="text-xs text-gray-500" id="user-role">Quản lý</p>
+                    </div>
+                    <div class="w-9 h-9 bg-blue-200 rounded-full flex items-center justify-center text-blue-600 font-bold">
+                        <span id="user-avatar">A</span>
+                    </div>
+                    <button onclick="logout()" class="ml-3 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition">
+                        <i class="fa-solid fa-sign-out-alt mr-1"></i>Đăng xuất
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex overflow-hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 bg-white border-r border-gray-200 overflow-y-auto flex-none shadow-sm">
+            <nav class="p-4 space-y-2">
+                <div class="nav-link active" onclick="showPage('menu')">
+                    <i class="fa-solid fa-list text-lg w-6"></i>
+                    <span>Thực Đơn</span>
+                </div>
+                <div class="nav-link" onclick="showPage('table')">
+                    <i class="fa-solid fa-chair text-lg w-6"></i>
+                    <span>Quản Lý Bàn</span>
+                </div>
+                <div class="nav-link" onclick="showPage('order')">
+                    <i class="fa-solid fa-receipt text-lg w-6"></i>
+                    <span>Đơn Hàng</span>
+                </div>
+                <div class="nav-link" onclick="showPage('report')">
+                    <i class="fa-solid fa-chart-bar text-lg w-6"></i>
+                    <span>Báo Cáo</span>
+                </div>
+                <hr class="my-4 border-gray-200">
+                <div class="nav-link" onclick="goToSettings()">
+                    <i class="fa-solid fa-cog text-lg w-6"></i>
+                    <span>Cài Đặt</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            
+            <!-- Menu Page -->
+            <div id="page-menu" class="page-section active flex flex-col h-full">
+                <div class="px-6 py-4 flex gap-3 overflow-x-auto no-scrollbar border-b border-gray-200">
+                    <button class="px-5 py-2 bg-gray-900 text-white rounded-lg text-sm font-medium shadow-md transition transform hover:scale-105">Tất cả</button>
+                    <button class="px-5 py-2 bg-white text-gray-600 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50 hover:border-gray-300 transition">Khai vị</button>
+                    <button class="px-5 py-2 bg-white text-gray-600 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50 hover:border-gray-300 transition">Món chính</button>
+                    <button class="px-5 py-2 bg-white text-gray-600 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50 hover:border-gray-300 transition">Đồ uống</button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto p-6 pt-0">
+                    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-20">
+                        <div class="col-span-full flex flex-col items-center justify-center py-20 text-gray-400">
+                            <i class="fa-solid fa-circle-notch fa-spin text-3xl mb-3 text-blue-500"></i>
+                            <p>Đang tải thực đơn...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Management Page -->
+            <div id="page-table" class="page-section p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 text-center cursor-pointer hover:shadow-md hover:border-green-200 transition">
+                        <div class="text-4xl font-bold text-green-600 mb-2">10</div>
+                        <p class="text-gray-600 font-medium">Bàn Trống</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 text-center cursor-pointer hover:shadow-md hover:border-red-200 transition">
+                        <div class="text-4xl font-bold text-red-600 mb-2">5</div>
+                        <p class="text-gray-600 font-medium">Bàn Đang Dùng</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 text-center cursor-pointer hover:shadow-md hover:border-yellow-200 transition">
+                        <div class="text-4xl font-bold text-yellow-600 mb-2">3</div>
+                        <p class="text-gray-600 font-medium">Bàn Đặt Trước</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Danh Sách Bàn</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3" id="table-list">
+                        <div class="aspect-square bg-white border-2 border-gray-300 rounded-lg flex items-center justify-center cursor-pointer hover:bg-blue-50 transition font-bold text-gray-700">
+                            Bàn 1
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Management Page -->
+            <div id="page-order" class="page-section p-6 overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <p class="text-gray-600 text-sm font-medium">Đơn Mới</p>
+                        <p class="text-3xl font-bold text-blue-600">12</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <p class="text-gray-600 text-sm font-medium">Đang Nấu</p>
+                        <p class="text-3xl font-bold text-orange-600">8</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <p class="text-gray-600 text-sm font-medium">Đã Phục Vụ</p>
+                        <p class="text-3xl font-bold text-green-600">15</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <p class="text-gray-600 text-sm font-medium">Đã Hoàn Tất</p>
+                        <p class="text-3xl font-bold text-gray-600">28</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                    <div class="p-4 border-b border-gray-200">
+                        <h3 class="font-bold text-gray-800">Danh Sách Đơn Hàng</h3>
+                    </div>
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">Đơn #</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">Bàn</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">Trạng Thái</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">Thời Gian</th>
+                                <th class="px-4 py-3 text-left font-semibold text-gray-700">Tổng Tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-semibold text-blue-600">#1001</td>
+                                <td class="px-4 py-3">Bàn 5</td>
+                                <td class="px-4 py-3"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">Đơn Mới</span></td>
+                                <td class="px-4 py-3">14:35</td>
+                                <td class="px-4 py-3 font-semibold">250,000₫</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Report Page -->
+            <div id="page-report" class="page-section p-6 overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <p class="text-gray-600 text-sm font-medium">Tổng Doanh Thu</p>
+                        <p class="text-3xl font-bold text-green-600">45.2M₫</p>
+                        <p class="text-xs text-gray-500 mt-1">Hôm nay</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <p class="text-gray-600 text-sm font-medium">Tổng Đơn</p>
+                        <p class="text-3xl font-bold text-blue-600">28</p>
+                        <p class="text-xs text-gray-500 mt-1">+5 so với hôm qua</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <p class="text-gray-600 text-sm font-medium">Giá Trung Bình</p>
+                        <p class="text-3xl font-bold text-purple-600">1.6M₫</p>
+                        <p class="text-xs text-gray-500 mt-1">Trên mỗi đơn</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <p class="text-gray-600 text-sm font-medium">Món Bán Chạy</p>
+                        <p class="text-lg font-bold text-orange-600">Phở Bò</p>
+                        <p class="text-xs text-gray-500 mt-1">12 suất</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-4">Doanh Thu Theo Ngày</h3>
+                        <div class="h-64 flex items-end gap-2 bg-gray-50 p-4 rounded">
+                            <div class="flex-1 bg-blue-500 rounded-t h-1/4"></div>
+                            <div class="flex-1 bg-blue-500 rounded-t h-2/4"></div>
+                            <div class="flex-1 bg-blue-500 rounded-t h-3/4"></div>
+                            <div class="flex-1 bg-blue-500 rounded-t h-full"></div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                        <h3 class="font-bold text-gray-800 mb-4">Top Món Ăn</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-200">
+                                <span class="text-gray-700">1. Phở Bò</span>
+                                <span class="font-bold text-gray-800">12 suất</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-3 border-b border-gray-200">
+                                <span class="text-gray-700">2. Gà Rán</span>
+                                <span class="font-bold text-gray-800">10 suất</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-700">3. Cơm Tấm</span>
+                                <span class="font-bold text-gray-800">8 suất</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/Product.js"></script>
+    <script>
+        // Load user info
+        function loadUserInfo() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!user.username) {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('user-name').textContent = user.fullname || user.username;
+            document.getElementById('user-role').textContent = user.role || 'Nhân viên';
+            document.getElementById('user-avatar').textContent = (user.fullname || user.username).charAt(0).toUpperCase();
+        }
+
+        // Navigation
+        function showPage(page) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById('page-' + page).classList.add('active');
+            event.target.closest('.nav-link').classList.add('active');
+
+            const titles = {
+                menu: 'Thực Đơn',
+                table: 'Quản Lý Bàn',
+                order: 'Đơn Hàng',
+                report: 'Báo Cáo',
+                settings: 'Cài Đặt'
+            };
+            document.getElementById('page-title').textContent = titles[page] || 'Quản Lý Đặt Món';
+
+            // Load menu nếu là trang menu
+            if (page === 'menu') {
+                loadMenu();
+            }
+        }
+
+        // Load menu
+        async function loadMenu() {
+            try {
+                const response = await fetch('http://localhost:5000/api/menu/items');
+                const result = await response.json();
+                
+                const menuGrid = document.getElementById('menu-grid');
+                menuGrid.innerHTML = '';
+
+                if (result.items && result.items.length > 0) {
+                    result.items.forEach(item => {
+                        const product = new Product(item.menu_item_id, item.name, item.price, item.image_url, item.category_name);
+                        menuGrid.innerHTML += product.renderHTML();
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading menu:', error);
+            }
+        }
+
+        // Show page
+        function showPage(page) {
+            // Hide all page sections
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Remove active from all nav links
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show selected page
+            const selectedPage = document.getElementById('page-' + page);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+
+            // Find and mark the clicked nav link as active
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(`'${page}'`)) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update page title
+            const titles = {
+                'menu': 'Thực Đơn',
+                'table': 'Quản Lý Bàn',
+                'order': 'Đơn Hàng',
+                'report': 'Báo Cáo'
+            };
+            const pageTitle = document.getElementById('page-title');
+            if (pageTitle) {
+                pageTitle.textContent = titles[page] || 'Quản Lý Đặt Món';
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Bạn chắc chắn muốn đăng xuất?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Go to settings
+        function goToSettings() {
+            window.location.href = 'settings.html';
+        }
+
+        // Initialize
+        loadUserInfo();
+        loadMenu();
+        // Show menu page by default
+        showPage('menu');
+    </script>
+</body>
+</html>

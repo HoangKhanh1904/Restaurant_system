@@ -1,18 +1,7 @@
 version: '3.8'
 
 services:
-  # 1. WEB APP (PHP + Apache)
-  web:
-    build: .
-    container_name: restaurant_web
-    ports:
-      - "8080:80"
-    depends_on:
-      - db
-    networks:
-      - app-network
-
-  # 2. DATABASE (MySQL)
+  # 1. DATABASE (MySQL)
   db:
     image: mysql:8.0
     container_name: restaurant_mysql
@@ -24,10 +13,54 @@ services:
     volumes:
       - db_data:/var/lib/mysql
       - ./project.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3307:3306"
     networks:
       - app-network
 
-  # 3. QUẢN LÝ DB (phpMyAdmin)
+  # 2. PYTHON FLASK API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: restaurant_api
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: restaurant_db
+      DB_PORT: 3306
+    volumes:
+      - ./api:/app/api
+      - ./requirements.txt:/app/requirements.txt
+    networks:
+      - app-network
+    command: python -m flask run --host=0.0.0.0
+
+  # 3. WEB APP (PHP + Apache)
+  web:
+    build: .
+    container_name: restaurant_web
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+      - api
+    volumes:
+      - ./index.php:/var/www/html/index.php
+      - ./index.html:/var/www/html/index.html
+      - ./css:/var/www/html/css
+      - ./js:/var/www/html/js
+      - ./api:/var/www/html/api
+      - ./images:/var/www/html/images
+    networks:
+      - app-network
+
+  # 4. QUẢN LÝ DB (phpMyAdmin)
   pma:
     image: phpmyadmin/phpmyadmin
     container_name: restaurant_pma
@@ -37,9 +70,8 @@ services:
       PMA_PASSWORD: root
     ports:
       - "8081:80"
-    networks:
-      - app-network
-
+    depends_on:
+      - db
 networks:
   app-network:
     driver: bridge

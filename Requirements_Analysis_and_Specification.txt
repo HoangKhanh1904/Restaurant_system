@@ -1,0 +1,345 @@
+Requirements Analysis and Specification Document
+Restaurant Order Management System
+
+Index
+1. Functional Requirements	2
+1.1 Menu Browsing and Search	2
+1.1.1 Description	2
+1.1.2 Functional Details	2
+1.2 Dish Selection and Ordering	3
+1.2.1 Description	3
+1.2.2 Functional Details	3
+1.3 Order Workflow	3
+1.3.1 Description	3
+1.3.2 Order Process	3
+1.3.3 Order Information	3
+1.4 Payment Processing	4
+1.4.1 Description	4
+1.4.2 Payment Details	4
+1.4.3 Payment Methods	4
+1.4.4 Post-Payment Actions	4
+1.5 Table Management	4
+1.5.1 Description	4
+1.5.2 Functional Details	4
+1.6 Rating and Feedback	4
+1.6.1 Description	4
+1.6.2 Functional Details	5
+1.7 System Administration	5
+1.7.1 Menu Management	5
+1.7.2 Table Configuration	5
+1.7.3 Order Management	5
+1.7.4 Staff Management	5
+1.7.5 Promotion Management	5
+1.7.6 Reports and Analytics	5
+2. Non-Functional Requirements	6
+2.1 Usability	6
+2.2 Reliability	6
+2.3 Performance	6
+2.4 Supportability	6
+2.5 Security	7
+2.5.1 Authentication and Authorization	7
+2.5.2 Data Protection	7
+2.6 Data Management	7
+2.7 Compatibility	7
+2.8 Maintainability	7
+3. Data flow	8
+4. Use case	10
+5. Class	11
+6. Data model	12
+7. Interface Design Description	13
+
+
+1. Functional Requirements
+1.1 Menu Browsing and Search
+	1.1.1 Description
+Customers can browse and search the restaurant menu with filtering and sorting capabilities.
+1.1.2 Functional Details
+• Display dishes organized by categories (appetizers, main courses, desserts, beverages)
+• Sort dishes by price, popularity, or rating (ascending or descending)
+• Search dishes by keyword matching dish name
+• Each dish displays: name, image, brief description, price, availability status, average rating
+
+1.2 Dish Selection and Ordering
+1.2.1 Description
+Customers can view detailed dish information, add items to cart with customizations, and submit orders.
+	1.2.2 Functional Details
+Dish Details:
+• Dish code, name, images
+• Detailed description (ingredients, preparation method)
+• Price, availability status
+• Customer ratings and reviews
+• Estimated preparation time
+
+Order Actions:
+• Add dish to shopping cart
+• Specify quantity
+• Add special notes (e.g., no onions, less spicy, extra vegetables)
+• View cart, update quantities, remove items, edit notes
+• Submit order to kitchen
+
+1.3 Order Workflow
+1.3.1 Description
+Complete order process from table assignment to kitchen notification.
+1.3.2 Order Process
+1. Staff login required for table and customer verification
+2. Select table number from available or occupied tables
+3. Customer orders via tablet at table or through staff
+4. System sends notification to kitchen for new orders
+5. Additional orders can be placed during the meal
+
+1.3.3 Order Information
+• Table number
+• List of dishes with quantities, unit prices, special notes
+• Order timestamp
+• Order status: New Order, Preparing, Served, Completed, Cancelled
+• Subtotal amount
+
+1.4 Payment Processing
+1.4.1 Description
+Complete payment workflow with invoice generation and multiple payment methods.
+1.4.2 Payment Details
+• Display detailed invoice with ordered items, quantities, unit prices, line totals
+• Calculate service charge (percentage of total bill)
+• Calculate VAT
+• Apply discounts/promotions if applicable
+
+1.4.3 Payment Methods
+• Cash
+• Card (ATM/Credit)
+• Bank transfer
+• E-wallet
+
+1.4.4 Post-Payment Actions
+• Print invoice for customer
+• Store transaction information
+• Update table status to Available
+• Send electronic invoice via email (if provided)
+
+1.5 Table Management
+1.5.1 Description
+Real-time table status tracking and management capabilities.
+1.5.2 Functional Details
+• Display table layout with status: Available, Occupied, Reserved
+• View ordered items for each table
+• Transfer tables or merge tables
+• Create table reservations
+• Update table status
+
+1.6 Rating and Feedback
+1.6.1 Description
+Customer feedback collection and rating system.
+1.6.2 Functional Details
+• Post-payment rating option
+• Food quality rating (1-5 stars)
+• Service quality rating (1-5 stars)
+• Written comments
+• Display ratings for customer reference
+
+1.7 System Administration
+1.7.1 Menu Management
+• Add, edit, delete dishes and categories
+• Update dish information and pricing
+• Manage dish availability status
+
+1.7.2 Table Configuration
+• Configure table layout
+• Add or remove tables
+
+1.7.3 Order Management
+• View all orders
+• Update order status
+• Cancel orders
+• Generate order reports
+
+1.7.4 Staff Management
+• Add, edit, delete staff accounts
+• Assign user permissions and roles
+
+1.7.5 Promotion Management
+• Create and manage discount programs
+
+1.7.6 Reports and Analytics
+• Revenue by day/month/year
+• Best-selling dishes
+• Service performance metrics
+• Average ratings
+
+
+2. Non-Functional Requirements
+2.1 Usability
+• Simple, intuitive interface for both staff and customers
+• Multi-language support: Vietnamese and English
+• Tablet-optimized design (10-13 inch screens) for table-side ordering
+• New staff training time not exceeding 30 minutes
+• Clear icons and color coding for table and order status
+• Dark mode support for low-light environments
+
+2.2 Reliability
+• System must operate continuously during restaurant hours (6:00 - 23:00 daily)
+• Reliability > 99.5% during operating hours
+• Automatic daily data backup
+• No order data loss during power outages or system failures
+• Data recovery within 15 minutes of incident
+
+2.3 Performance
+MetricRequirementResponse time (basic operations)< 2 secondsConcurrent active tables50 tablesOrders per shift100 ordersConcurrent staff users10 usersMenu items capacity500+ dishesHistorical orders storage10,000+ ordersMember customers1,000+ customersPage load time< 3 seconds (stable network)Invoice printing time< 5 seconds
+2.4 Supportability
+• Comprehensive user documentation
+• Remote software update capability
+• Detailed activity logging for error resolution
+• Demo/training mode for new staff
+
+2.5 Security
+2.5.1 Authentication and Authorization
+• Individual staff accounts with SHA-256 encrypted passwords
+• Role-based access control:
+? Service Staff: order placement, viewing, payment processing only
+? Kitchen Staff: order viewing and status updates only
+? Managers: full system access and configuration
+• Automatic logout after 30 minutes of inactivity
+
+2.5.2 Data Protection
+• Encrypted payment information storage
+• Protection against SQL Injection, XSS, and common vulnerabilities
+• Detailed logging of critical operations (payments, cancellations, price modifications)
+• Manager-only access to revenue reports and data deletion
+
+2.6 Data Management
+• Automatic deletion of logs older than 6 months
+• Daily backup of critical data (orders, transactions) at 00:00
+• Report export in PDF or Excel format
+
+2.7 Compatibility
+• Compatible with common thermal printers (Epson, Xprinter)
+• Multi-monitor support for separate kitchen display
+
+2.8 Maintainability
+• Code organized using MVC or MVVM pattern
+• Git version control
+• Complete technical documentation for developers
+
+
+
+
+
+
+
+
+
+
+3. Data flow
+
+LV 0:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LV 1:
+
+
+
+4. Use case
+
+5. Class
+
+6. Data model
+
+
+
+
+
+
+7. Interface Design Description
+
+- The login interface for the restaurant order system includes a username and password. In the bottom left corner is "Register a new account" for customers, and on the right is "Forgot password?" to change the password.
+
+
+
+- The "Register New Account" interface is used to register accounts for new customers.
+
+
+- After registering, a registration confirmation message will appear, prompting you to log in.
+
+
+- When selecting "forgot password?", the system will take the user to the password reset system, where the system will ask the user to enter a new password and press confirm.
+
+
+
+
+
+
+- After changing your password, the system will display a message confirming the password change was successful and prompt you to log in again.
+
+
+
+
+
+- After logging in, a web interface will appear for interaction. This is the interface when working as a manager. The website name is in the upper left corner, and below are options to perform various functions such as displaying menus, shopping cart, table management, orders, and reports. The right corner displays the account name and role.
+- Below is a search bar for dishes by name or category.
+- At the very bottom is a list of dishes, displayed with their name, description, price, rating, serving time, service performance, and category. 
+
+
+
+- The "Shopping Cart" is where you can view the list of ordered items and their prices, and you can add, decrease, or cancel items. Finally, you'll see the total bill and the "add to cart" option.
+
+
+
+- After clicking "place order," a new order will be added to the "orders" section.
+
+
+
+- This is the table reservation interface, used to track which tables are currently occupied, reserved, or empty. It also indicates the maximum number of guests that the venue can accommodate, making it easier to provide service.
+
+
+     
+
+- If the table is empty, when you click to select a table, two options will appear: reserve a table, or choose a table to be served.
+
+
+- When you select "reserve this table," a "customer name" bar will appear to confirm the customer and complete the reservation or cancel it.
+
+- The order management interface displays the status of orders, including: newly placed, cooking, served, and completed.
+- Below is the status of orders as above and the orders. Each order includes: Table number, order processing time, order status, items ordered and price, and total order.
+
+
+
+
+
+- This is the interface for a newly placed order, with two options: "start preparing" and "cancel order," depending on the situation.
+
+
+
+
+
+
+
+- When paying, the order will list the dishes, their prices, and any additional charges (if applicable). Various payment methods can be chosen, including cash, credit card, bank transfer, or e-wallet.
+
+- After paying the bill, a receipt like the one below will be printed.
+
+
+
+
+
+
+
+
+- The "reports" interface displays total revenue, number of orders, average value per order, best-selling dishes, along with charts for daily tracking.
+
+

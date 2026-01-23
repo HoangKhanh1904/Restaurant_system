@@ -17,7 +17,6 @@ DROP TABLE IF EXISTS Categories;
 DROP TABLE IF EXISTS Users;
 DROP TABLE IF EXISTS Invoices;
 
-
 -- ============================================
 -- BẬT LẠI KIỂM TRA FOREIGN KEY
 -- ============================================
@@ -80,13 +79,10 @@ CREATE TABLE Orders (
   user_id INT,
   table_id INT,
   promotion_id INT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES Users(user_id),
   FOREIGN KEY (table_id) REFERENCES Tables(table_id),
   FOREIGN KEY (promotion_id) REFERENCES Promotions(promotion_id)
 );
-
 
 -- 7. Bảng OrderItems (Bảng trung gian N-N)
 CREATE TABLE OrderItems (
@@ -168,27 +164,27 @@ CREATE TABLE Invoices (
 -- ============================================
 INSERT INTO Users (user_id, username, password, full_name, role, loyalty_points) VALUES
 -- Managers
-(1, 'admin', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Nguyễn Văn An', 'Manager', 0),
-(2, 'manager01', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Trần Thị Bình', 'Manager', 0),
+(1, 'admin', 'admin', 'Nguyễn Văn An', 'Manager', 0),
+(2, 'manager01', 'manager01', 'Trần Thị Bình', 'Manager', 0),
 
 -- Employees
-(3, 'emp001', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Lê Văn Cường', 'Employee', 0),
-(4, 'emp002', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Phạm Thị Dung', 'Employee', 0),
-(5, 'emp003', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Hoàng Văn Em', 'Employee', 0),
-(6, 'emp004', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Vũ Thị Phượng', 'Employee', 0),
-(7, 'emp005', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Đỗ Văn Giang', 'Employee', 0),
+(3, 'emp001', 'emp001', 'Lê Văn Cường', 'Employee', 0),
+(4, 'emp002', 'emp002', 'Phạm Thị Dung', 'Employee', 0),
+(5, 'emp003', 'emp003', 'Hoàng Văn Em', 'Employee', 0),
+(6, 'emp004', 'emp004', 'Vũ Thị Phượng', 'Employee', 0),
+(7, 'emp005', 'emp005', 'Đỗ Văn Giang', 'Employee', 0),
 
 -- Customers
-(8, 'customer01', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Nguyễn Minh Hà', 'Customer', 150),
-(9, 'customer02', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Trần Văn Hùng', 'Customer', 320),
-(10, 'customer03', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Lê Thị Lan', 'Customer', 0),
-(11, 'customer04', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Phạm Quốc Khánh', 'Customer', 580),
-(12, 'customer05', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Hoàng Thị Mai', 'Customer', 200),
-(13, 'customer06', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Vũ Đức Nam', 'Customer', 0),
-(14, 'customer07', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Đỗ Thị Oanh', 'Customer', 450),
-(15, 'customer08', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Bùi Văn Phong', 'Customer', 120),
-(16, 'customer09', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Ngô Thị Quỳnh', 'Customer', 0),
-(17, 'customer10', '$2y$10$abcdefghijklmnopqrstuvwxyz123456', 'Lý Văn Sơn', 'Customer', 750);
+(8, 'customer01', 'customer01', 'Nguyễn Minh Hà', 'Customer', 150),
+(9, 'customer02', 'customer02', 'Trần Văn Hùng', 'Customer', 320),
+(10, 'customer03', 'customer03', 'Lê Thị Lan', 'Customer', 0),
+(11, 'customer04', 'customer04', 'Phạm Quốc Khánh', 'Customer', 580),
+(12, 'customer05', 'customer05', 'Hoàng Thị Mai', 'Customer', 200),
+(13, 'customer06', 'customer06', 'Vũ Đức Nam', 'Customer', 0),
+(14, 'customer07', 'customer07', 'Đỗ Thị Oanh', 'Customer', 450),
+(15, 'customer08', 'customer08', 'Bùi Văn Phong', 'Customer', 120),
+(16, 'customer09', 'customer09', 'Ngô Thị Quỳnh', 'Customer', 0),
+(17, 'customer10', 'customer10', 'Lý Văn Sơn', 'Customer', 750);
 
 -- ============================================
 -- 2. BẢNG CATEGORIES
