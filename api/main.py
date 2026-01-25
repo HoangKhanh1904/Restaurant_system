@@ -125,6 +125,125 @@ def get_menu_items():
             'items': []
         }), 500
 
+
+# ==================== API TABLE ROUTES ====================
+
+from api.models.Restaurant import Table
+
+@app.route('/api/tables', methods=['GET'])
+def api_get_tables():
+    tables = Table.get_all_tables()
+    return jsonify({
+        'success': True,
+        'tables': tables,
+        'count': len(tables)
+    }), 200
+
+
+@app.route('/api/tables/available', methods=['GET'])
+def api_get_available_tables():
+    tables = Table.get_available_tables()
+    return jsonify({
+        'success': True,
+        'tables': tables,
+        'count': len(tables)
+    }), 200
+
+
+@app.route('/api/tables/<int:table_id>/status', methods=['PUT'])
+def api_update_table_status(table_id):
+    data = request.json
+    new_status = data.get('status')
+
+    if new_status not in ['Available', 'Occupied', 'Reserved']:
+        return jsonify({'success': False, 'error': 'INVALID_STATUS'}), 400
+
+    table = Table.get_table_by_id(table_id)
+    if not table:
+        return jsonify({'success': False, 'error': 'TABLE_NOT_FOUND'}), 404
+
+    table_obj = Table(
+        table['table_id'],
+        table['table_number'],
+        table['capacity']
+    )
+    table_obj.update_status(new_status)
+
+    return jsonify({
+        'success': True,
+        'table_id': table_id,
+        'status': new_status
+    }), 200
+
+# ==================== API RESERVATION ROUTES ====================
+
+from api.models.Restaurant import Table, Reservation, Database
+
+@app.route('/api/reservations', methods=['POST'])
+def api_create_reservation():
+    """
+    Create a table reservation
+    Body JSON:
+    {
+      "user_id": 1,
+      "table_id": 3,
+      "reservation_time": "2026-01-26 19:00:00",
+      "guest_count": 4
+    }
+    """
+    try:
+        data = request.json or {}
+
+        user_id = data.get("user_id")
+        table_id = data.get("table_id")
+        reservation_time = data.get("reservation_time")
+        guest_count = data.get("guest_count")
+
+        if not all([user_id, table_id, reservation_time, guest_count]):
+            return jsonify({
+                "success": False,
+                "error": "MISSING_FIELDS",
+                "required": ["user_id", "table_id", "reservation_time", "guest_count"]
+            }), 400
+
+        # Check table exists
+        table = Table.get_table_by_id(int(table_id))
+        if not table:
+            return jsonify({"success": False, "error": "TABLE_NOT_FOUND"}), 404
+
+        # Check status available
+        if table.get("status") != "Available":
+            return jsonify({"success": False, "error": "TABLE_NOT_AVAILABLE"}), 409
+
+        # Check capacity
+        if int(guest_count) > int(table.get("capacity", 0)):
+            return jsonify({"success": False, "error": "EXCEED_CAPACITY"}), 400
+
+        # Create reservation (Pending by default)
+        reservation = Reservation(
+            reservation_id=None,
+            user_id=int(user_id),
+            table_id=int(table_id),
+            reservation_time=str(reservation_time),
+            guest_count=int(guest_count)
+        )
+        reservation_id = reservation.save_to_db()
+
+        # Update table status -> Reserved
+        table_obj = Table(table["table_id"], table["table_number"], table["capacity"])
+        table_obj.update_status("Reserved")
+
+        return jsonify({
+            "success": True,
+            "message": "Reservation created",
+            "reservation_id": reservation_id,
+            "status": "Pending"
+        }), 201
+
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
 # ==================== UTF-8 CHARSET HEADER ====================
 
 @app.after_request
