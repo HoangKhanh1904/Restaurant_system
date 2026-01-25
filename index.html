@@ -25,9 +25,16 @@
             </div>
             
             <div class="flex items-center gap-4">
-                <div class="px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-semibold border border-blue-100">
-                    <i class="fa-solid fa-chair mr-1"></i> Bàn số 04
-                </div>
+                <button id="btn-open-tablemap"
+                    class="px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-semibold border border-blue-100 hover:bg-blue-100 transition">
+                    <i class="fa-solid fa-chair mr-1"></i>
+                    <span id="current-table-label">Chọn bàn</span>
+                </button>
+                <button id="btn-open-reserve"
+                    class="px-4 py-1.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-black transition">
+                    <i class="fa-solid fa-calendar-plus mr-1"></i> Đặt bàn
+                </button>
+
                 <div class="flex items-center gap-3 pl-4 border-l border-gray-200">
                     <div class="text-right hidden sm:block">
                         <p class="text-sm font-bold text-gray-800">Admin User</p>
@@ -153,6 +160,100 @@
                     <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Upload
                 </button>
             </div>
+        </div>
+    </div>
+    <!-- Modal Table Map (SCRUM-55) -->
+    <div id="tablemap-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-2xl shadow-2xl w-[900px] max-w-[95vw] p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-800">
+                    <i class="fa-solid fa-chair mr-2 text-blue-600"></i>Sơ đồ bàn
+                </h2>
+                <button id="btn-close-tablemap" class="px-3 py-2 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fa-solid fa-xmark text-gray-600 text-xl"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between mb-3">
+                <div class="text-sm text-gray-600">
+                    Chọn một bàn để phục vụ đặt món / đặt bàn
+                </div>
+                <button id="btn-refresh-tables" class="text-sm font-semibold text-blue-600 hover:text-blue-800">
+                    <i class="fa-solid fa-rotate mr-1"></i>Tải lại
+                </button>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex gap-3 text-sm mb-4">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-400 inline-block"></span> Available</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span> Reserved</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-400 inline-block"></span> Occupied</div>
+            </div>
+
+            <!-- Grid -->
+            <div id="table-map"
+                class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 max-h-[65vh] overflow-y-auto pr-1">
+                    <!-- JS render here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reserve Table (SCRUM-56) -->
+    <div id="reserve-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-2xl shadow-2xl w-[560px] max-w-[95vw] p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-800">
+                    <i class="fa-solid fa-calendar-check mr-2 text-blue-600"></i>Đặt bàn
+                </h2>
+                <button id="btn-close-reserve" class="px-3 py-2 rounded-lg hover:bg-gray-100 transition">
+                    <i class="fa-solid fa-xmark text-gray-600 text-xl"></i>
+                </button>
+            </div>
+
+            <div class="text-sm text-gray-600 mb-4">
+            Bàn đã chọn: <span id="reserve-table-label" class="font-bold text-gray-800">Chưa chọn</span>
+            </div>
+
+            <form id="reserve-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">User ID</label>
+                        <input id="reserve-user-id" type="number" min="1" placeholder="Ví dụ: 1"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Số khách</label>
+                        <input id="reserve-guest-count" type="number" min="1" value="2"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Thời gian</label>
+                    <input id="reserve-time" type="datetime-local"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                    <p class="text-xs text-gray-500 mt-1">Chọn ngày/giờ (sẽ gửi lên API)</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Ghi chú (tuỳ chọn)</label>
+                    <textarea id="reserve-note" rows="3" placeholder="Ví dụ: gần cửa sổ"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" id="btn-cancel-reserve"
+                    class="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded-lg font-semibold hover:bg-gray-300 transition">
+                    Huỷ
+                    </button>
+
+                    <button type="submit" id="btn-submit-reserve"
+                        class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                        <i class="fa-solid fa-paper-plane mr-2"></i>Đặt bàn
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 

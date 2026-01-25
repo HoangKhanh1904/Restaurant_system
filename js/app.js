@@ -167,3 +167,226 @@ class App {
 
 const app = new App();
 const cart = app.cart;
+
+// ===================== TABLE MAP UI =====================
+const TABLE_API_BASE = "http://localhost:5000";
+let selectedTable = null; // {table_id, table_number, capacity, status}
+
+function openTableMap() {
+  const modal = document.getElementById("tablemap-modal");
+  if (!modal) return;
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+  loadTables();
+}
+
+function closeTableMap() {
+  const modal = document.getElementById("tablemap-modal");
+  if (!modal) return;
+
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+function tableColor(status) {
+  if (status === "Available") return "bg-green-50 border-green-300 text-green-800";
+  if (status === "Reserved") return "bg-yellow-50 border-yellow-300 text-yellow-800";
+  return "bg-red-50 border-red-300 text-red-800";
+}
+
+function renderTableMap(tables) {
+  const wrap = document.getElementById("table-map");
+  if (!wrap) return;
+
+  wrap.innerHTML = "";
+
+  tables.forEach((t) => {
+    const isSelected = selectedTable && selectedTable.table_id === t.table_id;
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `
+      border rounded-xl p-3 text-left transition
+      hover:shadow-md hover:-translate-y-[1px]
+      ${tableColor(t.status)}
+      ${isSelected ? "ring-2 ring-gray-800" : ""}
+    `;
+
+    card.innerHTML = `
+      <div class="font-bold">Bàn ${t.table_number}</div>
+      <div class="text-xs opacity-80">Sức chứa: ${t.capacity}</div>
+      <div class="text-xs mt-1 font-semibold">Trạng thái: ${t.status}</div>
+    `;
+
+    card.addEventListener("click", () => {
+      selectedTable = t;
+
+      // Update label on header
+      const label = document.getElementById("current-table-label");
+      if (label) {
+        const num = String(t.table_number).padStart(2, "0");
+        label.textContent = `Bàn số ${num}`;
+      }
+
+      // store for later (SCRUM-56 reserve form)
+      window.__selectedTableId = t.table_id;
+
+      // rerender for selected ring
+      renderTableMap(tables);
+
+      // close modal after pick
+      closeTableMap();
+    });
+
+    wrap.appendChild(card);
+  });
+}
+
+async function loadTables() {
+  try {
+    const res = await fetch(`${TABLE_API_BASE}/api/tables`);
+    const data = await res.json();
+
+    // API của bạn có dạng {success:true, tables:[...]}
+    const tables = Array.isArray(data) ? data : (data.tables || []);
+    renderTableMap(tables);
+  } catch (e) {
+    console.error("Load tables failed:", e);
+    alert("Không tải được danh sách bàn. Kiểm tra API /api/tables");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const openBtn = document.getElementById("btn-open-tablemap");
+  const closeBtn = document.getElementById("btn-close-tablemap");
+  const refreshBtn = document.getElementById("btn-refresh-tables");
+  const modal = document.getElementById("tablemap-modal");
+
+  if (openBtn) openBtn.addEventListener("click", openTableMap);
+  if (closeBtn) closeBtn.addEventListener("click", closeTableMap);
+  if (refreshBtn) refreshBtn.addEventListener("click", loadTables);
+
+  // click outside to close
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeTableMap();
+    });
+  }
+});
+
+// ===================== SCRUM-56: RESERVE FORM UI =====================
+function openReserveModal() {
+  const modal = document.getElementById("reserve-modal");
+  if (!modal) return;
+
+  const tableId = window.__selectedTableId;
+  const label = document.getElementById("reserve-table-label");
+
+  if (!tableId) {
+    alert("Bạn chưa chọn bàn. Hãy bấm 'Chọn bàn' trước.");
+    return;
+  }
+
+  if (label) label.textContent = `Table ID: ${tableId}`;
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeReserveModal() {
+  const modal = document.getElementById("reserve-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+// convert datetime-local -> "YYYY-MM-DD HH:MM:SS"
+function toMysqlDatetime(dtLocal) {
+  // dtLocal: "2026-01-26T19:00"
+  if (!dtLocal) return "";
+  const [date, time] = dtLocal.split("T");
+  return `${date} ${time}:00`;
+}
+
+async function submitReservation(e) {
+  e.preventDefault();
+
+  const tableId = window.__selectedTableId;
+  if (!tableId) {
+    alert("Bạn chưa chọn bàn.");
+    return;
+  }
+
+  const userId = Number(document.getElementById("reserve-user-id").value);
+  const guestCount = Number(document.getElementById("reserve-guest-count").value);
+  const dtLocal = document.getElementById("reserve-time").value;
+  const note = (document.getElementById("reserve-note").value || "").trim();
+
+  if (!userId || userId < 1) {
+    alert("Vui lòng nhập User ID hợp lệ.");
+    return;
+  }
+  if (!guestCount || guestCount < 1) {
+    alert("Vui lòng nhập số khách hợp lệ.");
+    return;
+  }
+  if (!dtLocal) {
+    alert("Vui lòng chọn thời gian đặt bàn.");
+    return;
+  }
+
+  const payload = {
+    user_id: userId,
+    table_id: Number(tableId),
+    guest_count: guestCount,
+    reservation_time: toMysqlDatetime(dtLocal),
+    note: note
+  };
+
+  try {
+    const res = await fetch(`${TABLE_API_BASE}/api/reservations`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(`Đặt bàn thất bại: ${data.error || data.message || "UNKNOWN"}`);
+      return;
+    }
+
+    alert(`Đặt bàn thành công! Reservation ID: ${data.reservation_id}`);
+    closeReserveModal();
+
+    // refresh table map (nếu bạn muốn nhìn thấy bàn chuyển Reserved)
+    // loadTables() là hàm SCRUM-55
+    if (typeof loadTables === "function") {
+      // mở table map lại để xem trạng thái (tuỳ bạn)
+      await loadTables();
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Lỗi khi gọi API đặt bàn.");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const openBtn = document.getElementById("btn-open-reserve");
+  const closeBtn = document.getElementById("btn-close-reserve");
+  const cancelBtn = document.getElementById("btn-cancel-reserve");
+  const form = document.getElementById("reserve-form");
+  const modal = document.getElementById("reserve-modal");
+
+  if (openBtn) openBtn.addEventListener("click", openReserveModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeReserveModal);
+  if (cancelBtn) cancelBtn.addEventListener("click", closeReserveModal);
+  if (form) form.addEventListener("submit", submitReservation);
+
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeReserveModal();
+    });
+  }
+});
