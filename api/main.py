@@ -251,6 +251,8 @@ if __name__ == "__main__":
     # Use Flask development server
     print("✅ Sử dụng Flask development server")
     app.run(host='0.0.0.0', port=5000, debug=False, threaded=True)
+# ===================== Calculate_Final_Total ====================
+
 def calculate_final_total(subtotal, discount=0):
     """
     SCRUM-47: Calculate final payment amount
@@ -270,3 +272,19 @@ def calculate_final_total(subtotal, discount=0):
 if __name__ == "__main__":
     result = calculate_final_total(100000, discount=10000)
     print(result)
+# ========== CHECKOUT_API ==========
+@app.post("/checkout")
+def checkout():
+    data = request.json
+
+    cart = data.get("cart", [])
+    discount = data.get("discount", 0)
+
+    subtotal = sum(
+        item["price"] * item["quantity"]
+        for item in cart
+    )
+
+    result = calculate_final_total(subtotal, discount)
+
+    return jsonify(result)
