@@ -251,3 +251,22 @@ if __name__ == "__main__":
     # Use Flask development server
     print("✅ Sử dụng Flask development server")
     app.run(host='0.0.0.0', port=5000, debug=False, threaded=True)
+def calculate_final_total(subtotal, discount=0):
+    """
+    SCRUM-47: Calculate final payment amount
+    Formula: Subtotal + VAT (8%) + Service Charge (5%) - Discount
+    """
+    vat = subtotal * 0.08
+    service_charge = subtotal * 0.05
+    final_total = subtotal + vat + service_charge - discount
+
+    return {
+        "subtotal": round(subtotal, 2),
+        "vat": round(vat, 2),
+        "service_charge": round(service_charge, 2),
+        "discount": round(discount, 2),
+        "final_total": round(final_total, 2)
+    }
+if __name__ == "__main__":
+    result = calculate_final_total(100000, discount=10000)
+    print(result)
