@@ -212,77 +212,77 @@ INSERT INTO Categories (category_id, name, description) VALUES
 
 -- MÓN KHAI VỊ
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(1, 'Gỏi Cuốn Tôm Thịt', 45000, 'https://example.com/images/goi-cuon.jpg', TRUE, 1),
-(2, 'Nem Rán Hà Nội', 55000, 'https://example.com/images/nem-ran.jpg', TRUE, 1),
-(3, 'Salad Trộn', 65000, 'https://example.com/images/salad-tron.jpg', TRUE, 1),
-(4, 'Súp Bí Đỏ', 38000, 'https://example.com/images/sup-bi-do.jpg', TRUE, 1),
-(5, 'Chả Giò Rế', 48000, 'https://example.com/images/cha-gio.jpg', TRUE, 1),
-(6, 'Bánh Cuốn Thanh Trì', 42000, 'https://example.com/images/banh-cuon.jpg', TRUE, 1);
+(1, 'Goi Cuon Tom Thit', 45000, 'https://example.com/images/goi-cuon.jpg', TRUE, 1),
+(2, 'Nem Ran Ha Noi', 55000, 'https://example.com/images/nem-ran.jpg', TRUE, 1),
+(3, 'Salad Tron', 65000, 'https://example.com/images/salad-tron.jpg', TRUE, 1),
+(4, 'Sup Bi Do', 38000, 'https://example.com/images/sup-bi-do.jpg', TRUE, 1),
+(5, 'Cha Gio Re', 48000, 'https://example.com/images/cha-gio.jpg', TRUE, 1),
+(6, 'Banh Cuon Thanh Tri', 42000, 'https://example.com/images/banh-cuon.jpg', TRUE, 1);
 
 -- MÓN CHÍNH - MÓN VIỆT
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(7, 'Phở Bò Tái', 75000, 'https://example.com/images/pho-bo.jpg', TRUE, 5),
-(8, 'Bún Chả Hà Nội', 70000, 'https://example.com/images/bun-cha.jpg', TRUE, 5),
-(9, 'Cơm Tấm Sườn Bì Chả', 68000, 'https://example.com/images/com-tam.jpg', TRUE, 5),
-(10, 'Bún Bò Huế', 72000, 'https://example.com/images/bun-bo-hue.jpg', TRUE, 5),
-(11, 'Bánh Xèo Miền Trung', 65000, 'https://example.com/images/banh-xeo.jpg', TRUE, 5),
-(12, 'Cá Kho Tộ', 95000, 'https://example.com/images/ca-kho-to.jpg', TRUE, 5),
-(13, 'Thịt Kho Tàu', 78000, 'https://example.com/images/thit-kho-tau.jpg', TRUE, 5),
-(14, 'Gà Nướng Mật Ong', 125000, 'https://example.com/images/ga-nuong.jpg', TRUE, 5);
+(7, 'Pho Bo Tai', 75000, 'https://example.com/images/pho-bo.jpg', TRUE, 5),
+(8, 'Bun Cha Ha Noi', 70000, 'https://example.com/images/bun-cha.jpg', TRUE, 5),
+(9, 'Com Tam Suon Bi Cha', 68000, 'https://example.com/images/com-tam.jpg', TRUE, 5),
+(10, 'Bun Bo Hue', 72000, 'https://example.com/images/bun-bo-hue.jpg', TRUE, 5),
+(11, 'Banh Xeo Mien Trung', 65000, 'https://example.com/images/banh-xeo.jpg', TRUE, 5),
+(12, 'Ca Kho To', 95000, 'https://example.com/images/ca-kho-to.jpg', TRUE, 5),
+(13, 'Thit Kho Tau', 78000, 'https://example.com/images/thit-kho-tau.jpg', TRUE, 5),
+(14, 'Ga Nuong Mat Ong', 125000, 'https://example.com/images/ga-nuong.jpg', TRUE, 5);
 
 -- MÓN CHÍNH - MÓN ÂU
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(15, 'Beefsteak Úc', 250000, 'https://example.com/images/beefsteak.jpg', TRUE, 6),
+(15, 'Beefsteak', 250000, 'https://example.com/images/beefsteak.jpg', TRUE, 6),
 (16, 'Spaghetti Carbonara', 115000, 'https://example.com/images/carbonara.jpg', TRUE, 6),
-(17, 'Pizza Hải Sản', 185000, 'https://example.com/images/pizza-hai-san.jpg', TRUE, 6),
-(18, 'Gà Rô Ti Khoai Tây', 135000, 'https://example.com/images/ga-ro-ti.jpg', TRUE, 6),
-(19, 'Cá Hồi Nướng Bơ Tỏi', 295000, 'https://example.com/images/ca-hoi-nuong.jpg', TRUE, 6),
+(17, 'Pizza Hai San', 185000, 'https://example.com/images/pizza-hai-san.jpg', TRUE, 6),
+(18, 'Ga Ro Ti Khoai Tay', 135000, 'https://example.com/images/ga-ro-ti.jpg', TRUE, 6),
+(19, 'Ca Hoi Nuong Bo Toi', 295000, 'https://example.com/images/ca-hoi-nuong.jpg', TRUE, 6),
 (20, 'Pasta Pesto', 125000, 'https://example.com/images/pasta-pesto.jpg', FALSE, 6),
-(21, 'Sườn Nướng BBQ', 168000, 'https://example.com/images/suon-bbq.jpg', TRUE, 6);
+(21, 'Suon Nuong BBQ', 168000, 'https://example.com/images/suon-bbq.jpg', TRUE, 6);
 
 -- MÓN CHÍNH - MÓN Á
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(22, 'Lẩu Thái Hải Sản', 320000, 'https://example.com/images/lau-thai.jpg', TRUE, 7),
-(23, 'Sushi Set 12 Miếng', 245000, 'https://example.com/images/sushi-set.jpg', TRUE, 7),
-(24, 'Mì Ramen Nhật Bản', 98000, 'https://example.com/images/ramen.jpg', TRUE, 7),
-(25, 'Dimsum Tổng Hợp', 128000, 'https://example.com/images/dimsum.jpg', TRUE, 7),
-(26, 'Cơm Chiên Dương Châu', 75000, 'https://example.com/images/com-chien.jpg', TRUE, 7),
+(22, 'Lau Thai Hai San', 320000, 'https://example.com/images/lau-thai.jpg', TRUE, 7),
+(23, 'Sushi Set 12 Mieng', 245000, 'https://example.com/images/sushi-set.jpg', TRUE, 7),
+(24, 'Mi Ramen Nhat Ban', 98000, 'https://example.com/images/ramen.jpg', TRUE, 7),
+(25, 'Dimsum Tong Hop', 128000, 'https://example.com/images/dimsum.jpg', TRUE, 7),
+(26, 'Com Chien Duong Chau', 75000, 'https://example.com/images/com-chien.jpg', TRUE, 7),
 (27, 'Pad Thai', 85000, 'https://example.com/images/pad-thai.jpg', TRUE, 7);
 
 -- MÓN CHAY
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(28, 'Bún Riêu Chay', 55000, 'https://example.com/images/bun-rieu-chay.jpg', TRUE, 8),
-(29, 'Cơm Chiên Chay', 58000, 'https://example.com/images/com-chien-chay.jpg', TRUE, 8),
-(30, 'Phở Chay', 52000, 'https://example.com/images/pho-chay.jpg', TRUE, 8),
+(28, 'Bun Rieu Chay', 55000, 'https://example.com/images/bun-rieu-chay.jpg', TRUE, 8),
+(29, 'Com Chien Chay', 58000, 'https://example.com/images/com-chien-chay.jpg', TRUE, 8),
+(30, 'Pho Chay', 52000, 'https://example.com/images/pho-chay.jpg', TRUE, 8),
 (31, 'Canh Chua Chay', 48000, 'https://example.com/images/canh-chua-chay.jpg', TRUE, 8),
-(32, 'Gỏi Cuốn Chay', 38000, 'https://example.com/images/goi-cuon-chay.jpg', TRUE, 8),
-(33, 'Đậu Hủ Sốt Cà Chua', 45000, 'https://example.com/images/dau-hu-ca-chua.jpg', TRUE, 8);
+(32, 'Goi Cuon Chay', 38000, 'https://example.com/images/goi-cuon-chay.jpg', TRUE, 8),
+(33, 'Đau Hu Sot Ca Chua', 45000, 'https://example.com/images/dau-hu-ca-chua.jpg', TRUE, 8);
 
 -- TRÁNG MIỆNG
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(40, 'Chè Thái', 32000, 'https://example.com/images/che-thai.jpg', TRUE, 3),
-(41, 'Bánh Flan Caramen', 28000, 'https://example.com/images/flan.jpg', TRUE, 3),
-(42, 'Kem Tươi Hoa Quả', 45000, 'https://example.com/images/kem-tuoi.jpg', TRUE, 3),
-(43, 'Sương Sa Hot Lửa', 38000, 'https://example.com/images/suong-sa.jpg', TRUE, 3),
-(44, 'Chè Bưởi', 30000, 'https://example.com/images/che-buoi.jpg', TRUE, 3),
+(40, 'Che Thai', 32000, 'https://example.com/images/che-thai.jpg', TRUE, 3),
+(41, 'Banh Flan Caramen', 28000, 'https://example.com/images/flan.jpg', TRUE, 3),
+(42, 'Kem Tuoi Hoa Qua', 45000, 'https://example.com/images/kem-tuoi.jpg', TRUE, 3),
+(43, 'Suong Sa Hot Lua', 38000, 'https://example.com/images/suong-sa.jpg', TRUE, 3),
+(44, 'Che Buoi', 30000, 'https://example.com/images/che-buoi.jpg', TRUE, 3),
 (45, 'Tiramisu', 55000, 'https://example.com/images/tiramisu.jpg', TRUE, 3),
 (46, 'Panna Cotta', 48000, 'https://example.com/images/panna-cotta.jpg', FALSE, 3),
 (47, 'Mousse Chocolate', 52000, 'https://example.com/images/mousse.jpg', TRUE, 3);
 
 -- ĐỒ UỐNG
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(50, 'Trà Đào Cam Sả', 42000, 'https://example.com/images/tra-dao.jpg', TRUE, 4),
-(51, 'Cà Phê Sữa Đá', 35000, 'https://example.com/images/ca-phe-sua-da.jpg', TRUE, 4),
-(52, 'Nước Chanh Dây', 38000, 'https://example.com/images/chanh-day.jpg', TRUE, 4),
-(53, 'Sinh Tố Bơ', 45000, 'https://example.com/images/sinh-to-bo.jpg', TRUE, 4),
-(54, 'Trà Sữa Trân Châu', 48000, 'https://example.com/images/tra-sua.jpg', TRUE, 4),
-(55, 'Nước Ép Cam Tươi', 40000, 'https://example.com/images/nuoc-ep-cam.jpg', TRUE, 4),
+(50, 'Tra Dao Cam Sa', 42000, 'https://example.com/images/tra-dao.jpg', TRUE, 4),
+(51, 'Ca Phe Sua Da', 35000, 'https://example.com/images/ca-phe-sua-da.jpg', TRUE, 4),
+(52, 'Nuoc Chanh Day', 38000, 'https://example.com/images/chanh-day.jpg', TRUE, 4),
+(53, 'Sinh To Bo', 45000, 'https://example.com/images/sinh-to-bo.jpg', TRUE, 4),
+(54, 'Tra Sua Tran Chau', 48000, 'https://example.com/images/tra-sua.jpg', TRUE, 4),
+(55, 'Nuoc Ep Cam Tuoi', 40000, 'https://example.com/images/nuoc-ep-cam.jpg', TRUE, 4),
 (56, 'Mojito', 65000, 'https://example.com/images/mojito.jpg', TRUE, 4),
 (57, 'Heineken (Lon)', 35000, 'https://example.com/images/heineken.jpg', TRUE, 4),
 (58, 'Coca Cola', 18000, 'https://example.com/images/coca.jpg', TRUE, 4),
-(59, 'Nước Suối Lavie', 12000, 'https://example.com/images/lavie.jpg', TRUE, 4),
+(59, 'Nuoc Suoi Lavie', 12000, 'https://example.com/images/lavie.jpg', TRUE, 4),
 (60, 'Cappuccino', 48000, 'https://example.com/images/cappuccino.jpg', TRUE, 4),
-(61, 'Trà Xanh Matcha', 52000, 'https://example.com/images/matcha.jpg', TRUE, 4);
+(61, 'Tra Xanh Matcha', 52000, 'https://example.com/images/matcha.jpg', TRUE, 4);
 
 -- ============================================
 -- 4. BẢNG TABLES
