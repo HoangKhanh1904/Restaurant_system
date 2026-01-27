@@ -25,9 +25,13 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- CREATE TABLES
 -- ============================================
 
--- 1. Bảng User (Khóa chính: user_id)
+-- ============================================
+-- CREATE TABLES (ĐÃ CẬP NHẬT AUTO_INCREMENT)
+-- ============================================
+
+-- 1. Bảng User
 CREATE TABLE Users (
-  user_id INT PRIMARY KEY,
+  user_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   username VARCHAR(50),
   password VARCHAR(255),
   full_name VARCHAR(100),
@@ -37,14 +41,14 @@ CREATE TABLE Users (
 
 -- 2. Bảng Categories
 CREATE TABLE Categories (
-  category_id INT PRIMARY KEY,
+  category_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   name VARCHAR(100),
   description TEXT
 );
 
--- 3. Bảng MenuItems (Khóa ngoại: category_id)
+-- 3. Bảng MenuItems
 CREATE TABLE MenuItems (
-  menu_item_id INT PRIMARY KEY,
+  menu_item_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   name VARCHAR(100),
   price DECIMAL(10,2),
   image_url VARCHAR(255),
@@ -55,7 +59,7 @@ CREATE TABLE MenuItems (
 
 -- 4. Bảng Tables
 CREATE TABLE Tables (
-  table_id INT PRIMARY KEY,
+  table_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   table_number VARCHAR(10),
   capacity INT,
   status VARCHAR(20)
@@ -63,16 +67,16 @@ CREATE TABLE Tables (
 
 -- 5. Bảng Promotions
 CREATE TABLE Promotions (
-  promotion_id INT PRIMARY KEY,
+  promotion_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   name VARCHAR(100),
   discount_value DECIMAL(10,2),
   start_date DATETIME,
   end_date DATETIME
 );
 
--- 6. Bảng Orders (Khóa ngoại: user, table, promotion)
+-- 6. Bảng Orders
 CREATE TABLE Orders (
-  order_id INT PRIMARY KEY,
+  order_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   order_date DATETIME,
   total_amount DECIMAL(10,2),
   status VARCHAR(50),
@@ -84,9 +88,9 @@ CREATE TABLE Orders (
   FOREIGN KEY (promotion_id) REFERENCES Promotions(promotion_id)
 );
 
--- 7. Bảng OrderItems (Bảng trung gian N-N)
+-- 7. Bảng OrderItems
 CREATE TABLE OrderItems (
-  order_item_id INT PRIMARY KEY,
+  order_item_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   quantity INT,
   unit_price DECIMAL(10,2),
   note VARCHAR(255),
@@ -96,9 +100,9 @@ CREATE TABLE OrderItems (
   FOREIGN KEY (menu_item_id) REFERENCES MenuItems(menu_item_id)
 );
 
--- 8. Bảng Payments (Quan hệ 1-1 với Order -> Có UNIQUE)
+-- 8. Bảng Payments
 CREATE TABLE Payments (
-  payment_id INT PRIMARY KEY,
+  payment_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   amount DECIMAL(10,2),
   method VARCHAR(50),
   created_at DATETIME,
@@ -107,19 +111,22 @@ CREATE TABLE Payments (
 );
 
 -- 9. Bảng Reservations
+-- 9. Bảng Reservations (Đã sửa chuẩn)
 CREATE TABLE Reservations (
-  reservation_id INT PRIMARY KEY,
+  reservation_id INT PRIMARY KEY AUTO_INCREMENT,
   reservation_time DATETIME,
   guest_count INT,
   user_id INT,
   table_id INT,
+  status ENUM('Pending', 'Confirmed', 'Cancelled', 'Completed', 'NoShow') DEFAULT 'Pending',
+  note TEXT,
   FOREIGN KEY (user_id) REFERENCES Users(user_id),
   FOREIGN KEY (table_id) REFERENCES Tables(table_id)
 );
 
--- 10. Bảng Ratings (Quan hệ 1-1 với Order -> Có UNIQUE)
+-- 10. Bảng Ratings
 CREATE TABLE Ratings (
-  rating_id INT PRIMARY KEY,
+  rating_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   food_rating INT,
   service_rating INT,
   comment TEXT,
@@ -127,17 +134,17 @@ CREATE TABLE Ratings (
   FOREIGN KEY (order_id) REFERENCES Orders(order_id)
 );
 
--- 11. Bảng Carts (Giỏ hàng - Mới bổ sung)
+-- 11. Bảng Carts
 CREATE TABLE Carts (
-  cart_id INT PRIMARY KEY,
+  cart_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   created_date DATETIME,
   user_id INT UNIQUE,
   FOREIGN KEY (user_id) REFERENCES Users(user_id)
 );
 
--- 12. Bảng CartItems (Chi tiết giỏ hàng - Mới bổ sung)
+-- 12. Bảng CartItems
 CREATE TABLE CartItems (
-  cart_item_id INT PRIMARY KEY,
+  cart_item_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   quantity INT,
   cart_id INT,
   menu_item_id INT,
@@ -145,9 +152,9 @@ CREATE TABLE CartItems (
   FOREIGN KEY (menu_item_id) REFERENCES MenuItems(menu_item_id)
 );
 
--- 13. Bảng Invoices (Hóa đơn điện tử)
+-- 13. Bảng Invoices
 CREATE TABLE Invoices (
-  invoice_id INT PRIMARY KEY,
+  invoice_id INT PRIMARY KEY AUTO_INCREMENT, -- Đã thêm tự tăng
   invoice_number VARCHAR(50),
   issue_date DATETIME,
   total_amount DECIMAL(10,2),

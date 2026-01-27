@@ -15,8 +15,7 @@ services:
       - ./database/project.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
       - "3307:3306"
-    networks:
-      - app-network
+    # Đã xóa phần networks để dùng mạng chung
 
   # 2. PYTHON FLASK API
   api:
@@ -28,18 +27,9 @@ services:
       - "5000:5000"
     depends_on:
       - db
-    environment:
-      DB_HOST: db
-      DB_USER: root
-      DB_PASSWORD: root
-      DB_NAME: restaurant_db
-      DB_PORT: 3306
     volumes:
-      - ./api:/app/api
-      - ./requirements.txt:/app/requirements.txt
-    networks:
-      - app-network
-    command: python -m flask run --host=0.0.0.0
+      - .:/app
+    # Đã xóa networks
 
   # 3. WEB APP (PHP + Apache)
   web:
@@ -51,14 +41,8 @@ services:
       - db
       - api
     volumes:
-      - ./index.php:/var/www/html/index.php
-      - ./index.html:/var/www/html/index.html
-      - ./css:/var/www/html/css
-      - ./js:/var/www/html/js
-      - ./api:/var/www/html/api
-      - ./images:/var/www/html/images
-    networks:
-      - app-network
+      - .:/var/www/html  # Map cả thư mục gốc cho tiện, thay vì map lẻ tẻ
+    # Đã xóa networks
 
   # 4. QUẢN LÝ DB (phpMyAdmin)
   pma:
@@ -72,9 +56,7 @@ services:
       - "8081:80"
     depends_on:
       - db
-networks:
-  app-network:
-    driver: bridge
+    # Đã xóa networks
 
 volumes:
   db_data:

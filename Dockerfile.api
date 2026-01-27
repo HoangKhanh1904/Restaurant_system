@@ -1,24 +1,20 @@
-# Sử dụng Python 3.11 slim image
-FROM python:3.11-slim
+# 1. Dùng Python 3.9
+FROM python:3.9-slim
 
-# Set working directory
+# 2. Thiết lập thư mục làm việc
 WORKDIR /app
 
-# Copy requirements
+# 3. Copy file thư viện vào trước (Để tận dụng Cache của Docker)
 COPY requirements.txt .
 
-# Install dependencies
+# 4. Cài đặt thư viện từ file requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
-COPY api/ api/
+# 5. Copy toàn bộ code còn lại vào
+COPY . .
 
-# Expose port
+# 6. Mở cổng 5000
 EXPOSE 5000
 
-# Set Flask app
-ENV FLASK_APP=api/main.py
-ENV PYTHONUNBUFFERED=1
-
-# Run the application
-CMD ["python", "-m", "flask", "run", "--host=0.0.0.0"]
+# 7. Chạy file main.py trong thư mục api
+CMD ["python", "api/main.py"]

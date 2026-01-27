@@ -1,5 +1,8 @@
 from flask_sqlalchemy import SQLAlchemy
 
+# LƯU Ý: Nếu file app.py của bạn đã khai báo db, hãy import nó vào thay vì tạo mới.
+# Ví dụ: from app import db
+# Còn nếu chưa, giữ nguyên dòng dưới nhưng nhớ gọi db.init_app(app) bên app.py
 db = SQLAlchemy()
 
 class MenuItem(db.Model):
@@ -8,24 +11,33 @@ class MenuItem(db.Model):
     menu_item_id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     price = db.Column(db.Float, nullable=False)
-    image_url = db.Column(db.PNG, nullable=True)
-    category = db.Column(db.String(50))
+    
+    # 1. SỬA LỖI TYPE: Lưu đường dẫn ảnh là String
+    image_url = db.Column(db.String(255), nullable=True) 
+    
+    # 2. SỬA LỖI LOGIC: Dùng ID để khớp với bộ lọc Frontend (0-8)
+    category_id = db.Column(db.Integer, nullable=False, default=0) 
 
     def to_dict(self):
         """Chuyển đổi object sang dictionary để trả về JSON API"""
         return {
-            "id": self.menu_item_id,
+            # 3. SỬA KEY: Phải khớp chính xác với app.js mong đợi
+            "menu_item_id": self.menu_item_id,
             "name": self.name,
             "price": self.price,
             "image_url": self.image_url,
-            "category": self.category
+            "category_id": self.category_id
         }
 
     @staticmethod
     def read():
         """Lấy tất cả danh sách món ăn"""
-        items = MenuItem.query.all()
-        return [item.to_dict() for item in items]
+        try:
+            items = MenuItem.query.all()
+            return [item.to_dict() for item in items]
+        except Exception as e:
+            print(f"Lỗi đọc DB: {e}")
+            return []
 
     @staticmethod
     def readOne(item_id):
@@ -36,6 +48,6 @@ class MenuItem(db.Model):
     @staticmethod
     def search(keyword):
         """Tìm kiếm món ăn theo tên"""
-        # Sử dụng LIKE trong SQL để tìm kiếm gần đúng
-        items = MenuItem.query.filter(MenuItem.name.contains(keyword)).all()
+        # Sử dụng ilike để tìm kiếm không phân biệt hoa thường
+        items = MenuItem.query.filter(MenuItem.name.ilike(f"%{keyword}%")).all()
         return [item.to_dict() for item in items]
