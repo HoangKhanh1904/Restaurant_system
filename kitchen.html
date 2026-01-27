@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bếp - Kitchen View</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <meta http-equiv="refresh" content="10"> </head>
+<body class="bg-gray-900 text-white p-6">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold text-yellow-500">🔥 ĐƠN HÀNG ĐANG CHỜ (KITCHEN)</h1>
+        <div id="clock" class="text-xl font-mono"></div>
+    </div>
+
+    <div id="orderList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <p class="text-gray-400">Đang tải dữ liệu...</p>
+    </div>
+
+    <script>
+        // Đồng hồ
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+        }, 1000);
+
+        async function loadKitchenOrders() {
+            try {
+                // Gọi API Kitchen mới tạo
+                const res = await fetch('http://localhost:5000/api/kitchen/orders');
+                const data = await res.json();
+                
+                const container = document.getElementById('orderList');
+                
+                if (data.orders.length === 0) {
+                    container.innerHTML = '<p class="col-span-3 text-center text-2xl text-gray-500">Hiện chưa có đơn nào...</p>';
+                    return;
+                }
+
+                // Nhóm món ăn theo Mã Đơn Hàng (Order ID)
+                const groupedOrders = {};
+                data.orders.forEach(item => {
+                    if (!groupedOrders[item.order_id]) {
+                        groupedOrders[item.order_id] = {
+                            id: item.order_id,
+                            time: new Date(item.created_at).toLocaleTimeString(),
+                            items: []
+                        };
+                    }
+                    groupedOrders[item.order_id].items.push(item);
+                });
+
+                // Vẽ giao diện từng phiếu
+                let html = '';
+                for (const orderId in groupedOrders) {
+                    const order = groupedOrders[orderId];
+                    html += `
+                        <div class="bg-gray-800 rounded-xl border-l-4 border-yellow-500 p-4 shadow-lg animate-pulse">
+                            <div class="flex justify-between border-b border-gray-700 pb-2 mb-3">
+                                <span class="font-bold text-xl text-yellow-400">#Đơn ${order.id}</span>
+                                <span class="text-gray-400 text-sm">${order.time}</span>
+                            </div>
+                            <ul class="space-y-2">
+                                ${order.items.map(item => `
+                                    <li class="flex justify-between text-lg">
+                                        <span>${item.dish_name}</span>
+                                        <span class="font-bold bg-red-600 px-2 rounded">x${item.quantity}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+                container.innerHTML = html;
+
+            } catch (e) {
+                console.error("Lỗi:", e);
+            }
+        }
+
+        loadKitchenOrders();
+        // Cập nhật tự động mỗi 5 giây
+        setInterval(loadKitchenOrders, 5000);
+    </script>
+</body>
+</html>

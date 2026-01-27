@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">🛠️ Admin Dashboard</h1>
+
+        <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+            <h2 class="text-xl font-semibold mb-4 text-blue-600">📊 Doanh thu 7 ngày gần nhất</h2>
+            <div class="h-64">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold mb-4 text-green-600">🍕 Thêm món mới</h2>
+            
+            <form id="addProductForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <input type="text" id="p_name" placeholder="Tên món ăn" class="border p-2 rounded" required>
+                <input type="number" id="p_price" placeholder="Giá tiền (VNĐ)" class="border p-2 rounded" required>
+                <select id="p_category" class="border p-2 rounded">
+                    <option value="1">Khai vị</option>
+                    <option value="2">Món chính</option>
+                    <option value="3">Tráng miệng</option>
+                    <option value="4">Đồ uống</option>
+                    <option value="5">Món Việt</option>
+                    <option value="6">Món Âu</option>
+                </select>
+                <input type="text" id="p_image" placeholder="URL Hình ảnh (VD: images/pho.jpg)" class="border p-2 rounded">
+                <div class="md:col-span-2">
+                    <button type="submit" class="w-full bg-green-500 text-white font-bold py-2 rounded hover:bg-green-600">
+                        + Thêm Món
+                    </button>
+                </div>
+            </form>
+
+            <h3 class="font-bold mb-2">Danh sách món hiện tại:</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-200">
+                            <th class="p-2 border">ID</th>
+                            <th class="p-2 border">Tên món</th>
+                            <th class="p-2 border">Giá</th>
+                            <th class="p-2 border">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productList">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        // 1. Vẽ biểu đồ (Chart.js)
+        async function loadChart() {
+            try {
+                const res = await fetch(`${API_URL}/admin/reports/revenue`);
+                const data = await res.json();
+                
+                if (data.success) {
+                    const ctx = document.getElementById('revenueChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: data.report.map(r => r.date),
+                            datasets: [{
+                                label: 'Doanh thu (VNĐ)',
+                                data: data.report.map(r => r.total),
+                                backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                            }]
+                        }
+                    });
+                }
+            } catch (e) { console.error("Lỗi chart:", e); }
+        }
+
+        // 2. Load danh sách món
+        async function loadProducts() {
+            const res = await fetch(`${API_URL}/menu/items?category=0`);
+            const data = await res.json();
+            const html = data.items.map(p => `
+                <tr class="border-b">
+                    <td class="p-2">${p.menu_item_id}</td>
+                    <td class="p-2 font-bold">${p.name}</td>
+                    <td class="p-2">${parseFloat(p.price).toLocaleString()}đ</td>
+                    <td class="p-2">
+                        <button onclick="deleteProduct(${p.menu_item_id})" class="text-red-500 hover:underline">Xóa</button>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('productList').innerHTML = html;
+        }
+
+        // 3. Xử lý Thêm món
+        document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newProduct = {
+                name: document.getElementById('p_name').value,
+                price: document.getElementById('p_price').value,
+                category_id: document.getElementById('p_category').value,
+                image_url: document.getElementById('p_image').value || 'images/default.jpg'
+            };
+
+            await fetch(`${API_URL}/admin/products`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newProduct)
+            });
+            alert("Đã thêm món thành công!");
+            loadProducts(); // Load lại bảng
+        });
+
+        // 4. Xử lý Xóa món
+        async function deleteProduct(id) {
+            if(confirm('Bạn chắc chắn muốn xóa món này?')) {
+                await fetch(`${API_URL}/admin/products/${id}`, { method: 'DELETE' });
+                loadProducts();
+            }
+        }
+
+        // Chạy khi mở trang
+        loadChart();
+        loadProducts();
+    </script>
+</body>
+</html>
