@@ -5,7 +5,7 @@ header("Content-Type: application/json; charset=UTF-8");
 
 // 2. Thông số kết nối Database
 $host = "localhost";
-$db_name = "project";
+$db_name = "data";
 $username = "root";
 $password = "";
 

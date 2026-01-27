@@ -212,42 +212,42 @@ INSERT INTO Categories (category_id, name, description) VALUES
 
 -- MÓN KHAI VỊ
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(1, 'Gỏi Cuốn Tôm Thịt', 45000, 'https://example.com/images/goi-cuon.jpg', TRUE, 1),
-(2, 'Nem Rán Hà Nội', 55000, 'https://example.com/images/nem-ran.jpg', TRUE, 1),
-(3, 'Salad Trộn', 65000, 'https://example.com/images/salad-tron.jpg', TRUE, 1),
-(4, 'Súp Bí Đỏ', 38000, 'https://example.com/images/sup-bi-do.jpg', TRUE, 1),
-(5, 'Chả Giò Rế', 48000, 'https://example.com/images/cha-gio.jpg', TRUE, 1),
-(6, 'Bánh Cuốn Thanh Trì', 42000, 'https://example.com/images/banh-cuon.jpg', TRUE, 1);
+(1, 'Gỏi Cuốn Tôm Thịt', 45000, 'goi-cuon.jpg', TRUE, 1),
+(2, 'Nem Rán Hà Nội', 55000, 'images/nem-ran.jpg', TRUE, 1),
+(3, 'Salad Trộn', 65000, 'images/salad-tron.jpg', TRUE, 1),
+(4, 'Súp Bí Đỏ', 38000, 'images/sup-bi-do.jpg', TRUE, 1),
+(5, 'Chả Giò Rế', 48000, 'images/cha-gio.jpg', TRUE, 1),
+(6, 'Bánh Cuốn Thanh Trì', 42000, 'images/banh-cuon.jpg', TRUE, 1);
 
 -- MÓN CHÍNH - MÓN VIỆT
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(7, 'Phở Bò Tái', 75000, 'https://example.com/images/pho-bo.jpg', TRUE, 5),
-(8, 'Bún Chả Hà Nội', 70000, 'https://example.com/images/bun-cha.jpg', TRUE, 5),
-(9, 'Cơm Tấm Sườn Bì Chả', 68000, 'https://example.com/images/com-tam.jpg', TRUE, 5),
-(10, 'Bún Bò Huế', 72000, 'https://example.com/images/bun-bo-hue.jpg', TRUE, 5),
-(11, 'Bánh Xèo Miền Trung', 65000, 'https://example.com/images/banh-xeo.jpg', TRUE, 5),
-(12, 'Cá Kho Tộ', 95000, 'https://example.com/images/ca-kho-to.jpg', TRUE, 5),
-(13, 'Thịt Kho Tàu', 78000, 'https://example.com/images/thit-kho-tau.jpg', TRUE, 5),
-(14, 'Gà Nướng Mật Ong', 125000, 'https://example.com/images/ga-nuong.jpg', TRUE, 5);
+(7, 'Phở Bò Tái', 75000, 'images/pho-bo.jpg', TRUE, 5),
+(8, 'Bún Chả Hà Nội', 70000, 'images/bun-cha.jpg', TRUE, 5),
+(9, 'Cơm Tấm Sườn Bì Chả', 68000, 'images/com-tam.jpg', TRUE, 5),
+(10, 'Bún Bò Huế', 72000, 'bun-bo-hue.jpg', TRUE, 5),
+(11, 'Bánh Xèo Miền Trung', 65000, 'images/banh-xeo.jpg', TRUE, 5),
+(12, 'Cá Kho Tộ', 95000, 'images/ca-kho-to.jpg', TRUE, 5),
+(13, 'Thịt Kho Tàu', 78000, 'images/thit-kho-tau.jpg', TRUE, 5),
+(14, 'Gà Nướng Mật Ong', 125000, 'images/ga-nuong.jpg', TRUE, 5);
 
 -- MÓN CHÍNH - MÓN ÂU
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(15, 'Beefsteak Úc', 250000, 'https://example.com/images/beefsteak.jpg', TRUE, 6),
-(16, 'Spaghetti Carbonara', 115000, 'https://example.com/images/carbonara.jpg', TRUE, 6),
-(17, 'Pizza Hải Sản', 185000, 'https://example.com/images/pizza-hai-san.jpg', TRUE, 6),
-(18, 'Gà Rô Ti Khoai Tây', 135000, 'https://example.com/images/ga-ro-ti.jpg', TRUE, 6),
-(19, 'Cá Hồi Nướng Bơ Tỏi', 295000, 'https://example.com/images/ca-hoi-nuong.jpg', TRUE, 6),
-(20, 'Pasta Pesto', 125000, 'https://example.com/images/pasta-pesto.jpg', FALSE, 6),
-(21, 'Sườn Nướng BBQ', 168000, 'https://example.com/images/suon-bbq.jpg', TRUE, 6);
+(15, 'Beefsteak Úc', 250000, 'images/beefsteak.jpg', TRUE, 6),
+(16, 'Spaghetti Carbonara', 115000,'images/carbonara.jpg', TRUE, 6),
+(17, 'Pizza Hải Sản', 185000, 'images/pizza-hai-san.jpg', TRUE, 6),
+(18, 'Gà Rô Ti Khoai Tây', 135000, 'images/ga-ro-ti.jpg', TRUE, 6),
+(19, 'Cá Hồi Nướng Bơ Tỏi', 295000, 'images/ca-hoi-nuong.jpg', TRUE, 6),
+(20, 'Pasta Pesto', 125000, 'images/pasta-pesto.jpg', FALSE, 6),
+(21, 'Sườn Nướng BBQ', 168000, 'images/suon-bbq.jpg', TRUE, 6);
 
 -- MÓN CHÍNH - MÓN Á
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES
-(22, 'Lẩu Thái Hải Sản', 320000, 'https://example.com/images/lau-thai.jpg', TRUE, 7),
-(23, 'Sushi Set 12 Miếng', 245000, 'https://example.com/images/sushi-set.jpg', TRUE, 7),
-(24, 'Mì Ramen Nhật Bản', 98000, 'https://example.com/images/ramen.jpg', TRUE, 7),
-(25, 'Dimsum Tổng Hợp', 128000, 'https://example.com/images/dimsum.jpg', TRUE, 7),
-(26, 'Cơm Chiên Dương Châu', 75000, 'https://example.com/images/com-chien.jpg', TRUE, 7),
-(27, 'Pad Thai', 85000, 'https://example.com/images/pad-thai.jpg', TRUE, 7);
+(22, 'Lẩu Thái Hải Sản', 320000, 'images/lau-thai.jpg', TRUE, 7),
+(23, 'Sushi Set 12 Miếng', 245000, 'images/sushi-set.jpg', TRUE, 7),
+(24, 'Mì Ramen Nhật Bản', 98000, 'images/ramen.jpg', TRUE, 7),
+(25, 'Dimsum Tổng Hợp', 128000, 'images/dimsum.jpg', TRUE, 7),
+(26, 'Cơm Chiên Dương Châu', 75000, 'images/com-chien.jpg', TRUE, 7),
+(27, 'Pad Thai', 85000, 'images/pad-thai.jpg', TRUE, 7);
 
 -- MÓN CHAY
 INSERT INTO MenuItems (menu_item_id, name, price, image_url, is_available, category_id) VALUES

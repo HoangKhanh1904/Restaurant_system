@@ -3,7 +3,7 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 
 $host = "localhost";
-$db_name = "project";
+$db_name = "data";
 $username = "root";
 $password = "";
 

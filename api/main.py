@@ -11,6 +11,12 @@ app.config['JSON_AS_ASCII'] = False
 app.json.ensure_ascii = False
 CORS(app)
 
+# Thêm response headers để đảm bảo UTF-8
+@app.after_request
+def after_request(response):
+    response.headers['Content-Type'] = 'application/json; charset=utf-8'
+    return response
+
 # Xác định thư mục gốc
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -22,7 +28,8 @@ def get_db_connection():
         password='root',
         database='restaurant_db',
         port=3306,           # Cổng nội bộ
-        charset='utf8mb4'    # Hỗ trợ tiếng Việt
+        charset='utf8mb4',   # Hỗ trợ tiếng Việt
+        collation='utf8mb4_unicode_ci'
     )
 
 # --- 2. API LẤY MENU (LOGIC GỘP NHÓM MỚI) ---
